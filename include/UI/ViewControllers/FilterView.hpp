@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "bsml/shared/BSML.hpp"
 #include "bsml/shared/BSML/Components/ClickableText.hpp"
@@ -55,16 +55,16 @@ DECLARE_CLASS_CODEGEN(BetterSongSearch::UI::ViewControllers, FilterViewControlle
     DECLARE_INSTANCE_METHOD(void, ShowPresets);
 
     // Options for dropdowns
-    BSML_OPTIONS_LIST_OBJECT(downloadedFilterOptions, "Show All", "Only Downloaded", "Hide Downloaded");
-    BSML_OPTIONS_LIST_OBJECT(scoreFilterOptions, "Show All", "Hide Passed", "Only Passed");
+    BSML_OPTIONS_LIST_OBJECT(downloadedFilterOptions, "全部", "仅已下载", "隐藏已下载");
+    BSML_OPTIONS_LIST_OBJECT(scoreFilterOptions, "全部", "隐藏已通过", "仅已通过");
     BSML_OPTIONS_LIST_OBJECT(
-        rankedFilterOptions, "Show All", "ScoreSaber Ranked", "BeatLeader Ranked", "Scoresaber Qualified", "BeatLeader Qualified"
+        rankedFilterOptions, "全部", "ScoreSaber 排名", "BeatLeader 排名", "ScoreSaber 资格", "BeatLeader 资格"
     );
     BSML_OPTIONS_LIST_OBJECT(
-        characteristics, "Any", "Custom", "Standard", "One Saber", "No Arrows", "90 Degrees", "360 Degrees", "Lightshow", "Lawless"
+        characteristics, "任意", "自定义", "标准", "单剑", "无方向", "90°", "360°", "灯光秀", "无规则"
     );
-    BSML_OPTIONS_LIST_OBJECT(difficulties, "Any", "Easy", "Normal", "Hard", "Expert", "Expert+");
-    BSML_OPTIONS_LIST_OBJECT(modOptions, "Any", "Noodle Extensions", "Mapping Extensions", "Chroma", "Vivify", "Cinema", "None");
+    BSML_OPTIONS_LIST_OBJECT(difficulties, "任意", "简单", "普通", "困难", "专家", "专家+");
+    BSML_OPTIONS_LIST_OBJECT(modOptions, "任意", "Noodle 扩展", "Mapping 扩展", "Chroma", "Vivify", "Cinema", "无");
     BSML_OPTIONS_LIST_OBJECT(mapStyles, "Any", "accuracy", "balanced", "challenge", "dance", "fitness", "speed", "tech");
 
     // Values for dropdowns

@@ -1,4 +1,4 @@
-#include "UI/Manager.hpp"
+﻿#include "UI/Manager.hpp"
 
 #include <bsml/shared/Helpers/getters.hpp>
 
@@ -21,7 +21,7 @@ using namespace GlobalNamespace;
 
 void BetterSongSearch::UI::Manager::Init() {
     // Register the menu button
-    BSML::Register::RegisterMenuButton("Better Song Search", "Search songs, but better", [this]() {
+    BSML::Register::RegisterMenuButton("更好搜歌", "搜索歌曲，更好用", [this]() {
         DEBUG("MenuButtonClick");
         ShowFlow(false);
     });

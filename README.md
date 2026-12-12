@@ -1,37 +1,52 @@
-# Better Song Search
+# Better Song Search（Quest 汉化版）
 
-Searching, downloading and playing songs, now with 100% less annoying!
+搜索、筛选、下载并直接游玩歌曲，现在少 100% 的折磨！
 
-*This mod is a port of PC version of [BetterSongSearch](https://github.com/kinsi55/BeatSaber_BetterSongSearch) for Quest.*
+> 本仓库是 [bsq-ports/BetterSongSearchQuest](https://github.com/bsq-ports/BetterSongSearchQuest) 的简体中文汉化版，
+> 基于上游 `v2.2.13-bs-1.40.8`（Beat Saber Quest 1.40.8 / package `1.40.8_7379`）。
+> 汉化：super-lsp。插件 `id` 仍为 `BetterSongSearch`。
 
-## Features
+## 安装
 
-- Wide variety of filtering / searching and sorting options
-- Absolute banger of a UI that gives you as much information as possible at a single glance
-- Preview of Songs that you havent downloaded yet 😮
-- Uses a locally cached database (Via SongDetailsCache) so all inputs are reflected instantly-ish at the cost of being unable to find songs which have been uploaded in the last couple of hours
-- Accessible while in a Multiplayer lobby!
-- Button to pick random songs based off your filter settings if you're trying to discover new stuff
-- Download queue / history which is kept until the game is closed
-- Songs can directly be played from the search, no need to manually look for them after downloading
-- If downloads fail for some reason they are retried
+汉化版 QMOD 见 [Releases](https://github.com/super-lsp/BetterSongSearchQuest_CN/releases)；
+完整步骤见 [docs/安装说明.md](docs/安装说明.md)。
 
+**注意：这是 Quest / Android 一体机版 Beat Saber 的 mod，不能装到 PC 版 Beat Saber。**
+需要 Beat Saber Quest 1.40.8（`1.40.8_7379`）；版本不对请先用 ModsBeforeFriday 降级/打补丁。
+
+## 功能
+
+- 丰富的筛选 / 搜索 / 排序选项，支持筛选预设
+- 一眼能看到尽可能多信息的 UI，支持在列表里直接试听未下载歌曲
+- 使用本地缓存的 SongDetailsCache，输入几乎即时生效
+- 多人游戏大厅里也能打开
+- 按当前筛选条件随机抽歌
+- 下载队列 / 下载历史
+- 从搜索结果直接开始游戏；下载失败自动重试
+
+## 汉化范围
+
+- 菜单按钮 / 标题：「更好搜歌」
+- 筛选面板、选歌列表、下载历史、上传详情、设置、预设、批量下载、类型筛选等全部玩家可见文案
+- C++ 动态文案与列表状态；中文通过 UTF-8 写入，需要中文字体支持（见安装说明）
+
+## 构建（开发者）
+
+依赖：QPM、CMake、Ninja、Android NDK 29.0.14206865、PowerShell。
+
+```powershell
+qpm restore
+pwsh ./build.ps1 -release
+pwsh ./createqmod.ps1 BetterSongSearch -release
+```
+
+本汉化版通过 GitHub Actions 构建，产物为 `BetterSongSearch.qmod` 和 `libBetterSongSearch.so`。
 
 ## Credits
 
-* [FrozenAlex](https://github.com/FrozenAlex) - rewrote most of the project
-* [Christoffyw](https://github.com/Christoffyw) - implemented multiple features
-* [RedBrumbler](https://github.com/RedBrumbler) - BSML and SongDetails ports
-* [Mello](https://www.pixiv.net/en/users/27903714) - author of the art used for the cover
-* [Futuremappermydud](https://github.com/Futuremappermydud) - implemented filtering and sorting logic and some UI
-* [FernTheDev](https://github.com/Fernthedev) - huge help with UI before the rewrite
-* [zoller27osu](https://github.com/zoller27osu), [Sc2ad](https://github.com/Sc2ad) and [jakibaki](https://github.com/jakibaki) - [beatsaber-hook](https://github.com/sc2ad/beatsaber-hook)
-* [raftario](https://github.com/raftario) 
-* [Lauriethefish](https://github.com/Lauriethefish) and [danrouse](https://github.com/danrouse) for [this template](https://github.com/Lauriethefish/quest-mod-template)
-* [kinsi55](https://github.com/kinsi55) - original mod author
+原项目：bsq-ports / FrozenAlex / FernTheDev / FutureMapper / Christoffyw / RedBrumbler 等；
+上游原始 PC 版作者 kinsi55。完整 credits 见上游 README。
 
-## Screenshots
+## License
 
-Filters | Main Screen | Download History
-:-------------------------:|:-------------------------:|:-------------------------:
-![Main UI](screenshots/filters.jpg)  |  ![Main UI](screenshots/main.jpg) |  ![Main UI](screenshots/dlhistory.jpg)
+MIT，见 [LICENSE](LICENSE)。

@@ -1,4 +1,4 @@
-#include "UI/ViewControllers/SongListCell.hpp"
+﻿#include "UI/ViewControllers/SongListCell.hpp"
 
 #include <fmt/chrono.h>
 #include <fmt/core.h>
@@ -25,11 +25,11 @@ struct DiffIndex {
 
 namespace BetterSongSearch::UI::ViewControllers {
     static std::map<SongDetailsCache::MapDifficulty const, std::string> shortMapDiffNames = {
-        {SongDetailsCache::MapDifficulty::Easy, "Easy"},
-        {SongDetailsCache::MapDifficulty::Normal, "Norm"},
-        {SongDetailsCache::MapDifficulty::Hard, "Hard"},
-        {SongDetailsCache::MapDifficulty::Expert, "Ex"},
-        {SongDetailsCache::MapDifficulty::ExpertPlus, "Ex+"}
+        {SongDetailsCache::MapDifficulty::Easy, "简单"},
+        {SongDetailsCache::MapDifficulty::Normal, "普通"},
+        {SongDetailsCache::MapDifficulty::Hard, "困难"},
+        {SongDetailsCache::MapDifficulty::Expert, "专家"},
+        {SongDetailsCache::MapDifficulty::ExpertPlus, "专家+"}
     };
 
     static std::map<SongDetailsCache::MapCharacteristic, std::string> customCharNames = {
@@ -96,9 +96,9 @@ namespace BetterSongSearch::UI::ViewControllers {
 
         this->levelAuthorName->set_text(entry->levelAuthorName());
         this->songLengthAndRating->set_text(fmt::format(
-            "Length: {:%M:%S} Upvotes: {}, Downvotes: {}", std::chrono::seconds(entry->songDurationSeconds), entry->upvotes, entry->downvotes
+            "时长 {:%M:%S} 赞 {} 踩 {}", std::chrono::seconds(entry->songDurationSeconds), entry->upvotes, entry->downvotes
         ));
-        this->uploadDateFormatted->set_text(fmt::format("{:%d. %b %Y}", fmt::localtime(entry->uploadTimeUnix)));
+        this->uploadDateFormatted->set_text(fmt::format("{:%Y-%m-%d}", fmt::localtime(entry->uploadTimeUnix)));
         bool isDownloaded = fcInstance->DownloadHistoryViewController->CheckIsDownloaded(entry->hash());
 
         // Song name color
@@ -170,7 +170,7 @@ namespace BetterSongSearch::UI::ViewControllers {
                 continue;
             }
             if (diffsLeft != 1 && i == diffs.size() - 1) {
-                diffs[i]->set_text(fmt::format("<color=#0AD>{} More", diffsLeft));
+                diffs[i]->set_text(fmt::format("<color=#0AD>+{} 更多", diffsLeft));
             } else {
                 bool passesFilter = sortedDiffs[i].passesFilter;
                 auto diffname = GetCombinedShortDiffName(entry->diffCount, sortedDiffs[i].diff);

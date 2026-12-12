@@ -7,7 +7,7 @@
     "name": "BetterSongSearch",
     "id": "BetterSongSearch",
     "version": "2.2.0",
-    "url": "https://github.com/bsq-ports/BetterSongSearchQuest",
+    "url": "https://github.com/super-lsp/BetterSongSearchQuest_CN",
     "additionalData": {
       "overrideSoName": "libBetterSongSearch.so",
       "cmake": true

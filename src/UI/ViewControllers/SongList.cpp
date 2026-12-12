@@ -1,4 +1,4 @@
-#include "UI/ViewControllers/SongList.hpp"
+﻿#include "UI/ViewControllers/SongList.hpp"
 
 #include <algorithm>
 #include <cstdint>
@@ -71,10 +71,10 @@ std::vector<std::string> const CHAR_GROUPING = {
     "Unknown", "Standard", "OneSaber", "NoArrows", "Lightshow", "NintyDegree", "ThreeSixtyDegree", "Lawless"
 };
 std::vector<std::string> const CHAR_FILTER_OPTIONS = {
-    "Any", "Custom", "Standard", "One Saber", "No Arrows", "90 Degrees", "360 Degrees", "Lightshow", "Lawless"
+    "任意", "自定义", "标准", "单剑", "无方向", "90°", "360°", "灯光秀", "无规则"
 };
-std::vector<std::string> const DIFFS = {"Easy", "Normal", "Hard", "Expert", "Expert+"};
-std::vector<std::string> const REQUIREMENTS = {"Any", "Noodle Extensions", "Mapping Extensions", "Chroma", "Vivify", "Cinema"};
+std::vector<std::string> const DIFFS = {"简单", "普通", "困难", "专家", "专家+"};
+std::vector<std::string> const REQUIREMENTS = {"任意", "Noodle 扩展", "Mapping 扩展", "Chroma", "Vivify", "Cinema"};
 
 void ViewControllers::SongListController::_UpdateSearchedSongsList() {
     dataHolder.Search();
@@ -98,7 +98,7 @@ void ViewControllers::SongListController::PostParse() {
         searchBox = Instantiate(gameSearchBox->get_gameObject(), searchBoxContainer->get_transform(), false);
         UnityW<HMUI::InputFieldView> songSearchInput = searchBox->GetComponent<HMUI::InputFieldView*>();
         songSearchPlaceholder = searchBox->get_transform()->Find("PlaceholderText")->GetComponent<HMUI::CurvedTextMeshPro*>();
-        songSearchPlaceholder->set_text("Search by Song, Key, Mapper..");
+        songSearchPlaceholder->set_text("按歌曲、Key、谱师搜索..");
         songSearchInput->____keyboardPositionOffset = Vector3(-15, -36, 0);
         songSearchInput->set_text("");  // Clear the text
 
@@ -216,9 +216,9 @@ void ViewControllers::SongListController::DidActivate(bool firstActivation, bool
     // Restore search songs count
     if (dataHolder.loaded && !dataHolder.failed && songSearchPlaceholder) {
         if (dataHolder.GetDisplayedSongListLength() < dataHolder.songDetails->songs.size()) {
-            songSearchPlaceholder->set_text(fmt::format("Search {} songs", dataHolder.GetDisplayedSongListLength()));
+            songSearchPlaceholder->set_text(fmt::format("搜索 {} 首歌曲", dataHolder.GetDisplayedSongListLength()));
         } else {
-            songSearchPlaceholder->set_text("Search by Song, Key, Mapper..");
+            songSearchPlaceholder->set_text("按歌曲、Key、谱师搜索..");
         }
     }
 }
@@ -273,7 +273,7 @@ int ViewControllers::SongListController::NumberOfCells() {
 void ViewControllers::SongListController::ctor() {
     DEBUG("SongListController ctor");
     INVOKE_CTOR();
-    selectedSortMode = StringW("Newest");
+    selectedSortMode = StringW("最新");
 
     // Sub to events
     dataHolder.loadingFinished += {&ViewControllers::SongListController::SongDataDone, this};
@@ -790,7 +790,7 @@ void ViewControllers::SongListController::SetIsDownloaded(bool isDownloaded, boo
 }
 
 void ViewControllers::SongListController::DownloadSongList() {
-    fcInstance->FilterViewController->datasetInfoLabel->set_text("Loading dataset...");
+    fcInstance->FilterViewController->datasetInfoLabel->set_text("正在加载数据集...");
     dataHolder.DownloadSongList();
 }
 
@@ -821,9 +821,9 @@ void ViewControllers::SongListController::SearchDone() {
 
     if (songSearchPlaceholder) {
         if (dataHolder.GetDisplayedSongListLength() == dataHolder.songDetails->songs.size()) {
-            songSearchPlaceholder->set_text("Search by Song, Key, Mapper..");
+            songSearchPlaceholder->set_text("按歌曲、Key、谱师搜索..");
         } else {
-            songSearchPlaceholder->set_text(fmt::format("Search {} songs", dataHolder.GetDisplayedSongListLength()));
+            songSearchPlaceholder->set_text(fmt::format("搜索 {} 首歌曲", dataHolder.GetDisplayedSongListLength()));
         }
     }
 

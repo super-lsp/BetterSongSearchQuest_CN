@@ -1,4 +1,4 @@
-#include "UI/Modals/UploadDetails.hpp"
+﻿#include "UI/Modals/UploadDetails.hpp"
 
 #include "assets.hpp"
 #include "BeatSaverRegionManager.hpp"
@@ -15,7 +15,7 @@ using namespace BetterSongSearch::Util;
 #define coro(coroutine) BSML::SharedCoroutineStarter::get_instance()->StartCoroutine(custom_types::Helpers::CoroutineHelper::New(coroutine))
 
 const std::vector<std::string> CHAR_GROUPING = {
-    "Custom", "Standard", "OneSaber", "NoArrows", "NinetyDegree", "ThreeSixtyDegree", "LightShow", "Lawless"
+    "自定义", "标准", "单剑", "无方向", "90°", "360°", "灯光秀", "无规则"
 };
 
 DEFINE_TYPE(BetterSongSearch::UI::Modals, UploadDetails);
@@ -96,7 +96,7 @@ void Modals::UploadDetails::OpenModal(SongDetailsCache::Song const* song) {
     selectedCharacteristics->set_text(characteristicsText);
     selectedSongKey->set_text(song->key());
     selectedRating->set_text(fmt::format("{:.1f}%", song->rating() * 100));
-    selectedSongDescription->SetText("Loading...");
+    selectedSongDescription->SetText("加载中...");
     selectedSongDescription->ScrollTo(0, false);
 
     songDetailsLoading->get_gameObject()->SetActive(true);

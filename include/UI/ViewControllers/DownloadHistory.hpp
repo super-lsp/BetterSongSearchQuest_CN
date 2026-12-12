@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include <shared_mutex>
 #include "UnityEngine/MonoBehaviour.hpp"
@@ -94,25 +94,25 @@ public:
 
     static std::string StatusToString(DownloadStatus status){
         if (status == DownloadStatus::Downloading) {
-            return "Downloading";
+            return "下载中";
         }
         if (status == DownloadStatus::Preparing) {
-            return "Preparing";
+            return "准备中";
         }
         if (status == DownloadStatus::Extracting) {
-            return "Extracting";
+            return "解压中";
         }
         if (status == DownloadStatus::Queued) {
-            return "Queued";
+            return "排队中";
         }
         if (status == DownloadStatus::Failed) {
-            return "Failed";
+            return "失败";
         }
         if (status == DownloadStatus::Downloaded) {
-            return "Downloaded";
+            return "已下载";
         }
         if (status == DownloadStatus::Loaded) {
-            return "Loaded";
+            return "已加载";
         }
         return "";
     }

@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include <fmt/chrono.h>
 
 #include "bsml/shared/BSML.hpp"
@@ -130,7 +130,7 @@ DECLARE_CLASS_CODEGEN_INTERFACES(BetterSongSearch::UI::ViewControllers, SongList
     DECLARE_INSTANCE_FIELD(UnityW<UnityEngine::UI::Button>, downloadButton);
     DECLARE_INSTANCE_FIELD(UnityW<UnityEngine::UI::Button>, playButton);
     DECLARE_INSTANCE_FIELD(UnityW<UnityEngine::UI::Button>, infoButton);
-    BSML_OPTIONS_LIST_OBJECT(sortModeSelections, "Newest", "Oldest", "Latest Ranked", "Most Stars", "Least Stars", "Best rated", "Worst rated");
+    BSML_OPTIONS_LIST_OBJECT(sortModeSelections, "最新", "最旧", "最新排名", "星数最多", "星数最少", "评分最高", "评分最低");
 
     DECLARE_INSTANCE_FIELD(UnityW<BSML::DropdownListSetting>, sortDropdown);
     DECLARE_INSTANCE_FIELD(StringW, selectedSortMode);

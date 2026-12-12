@@ -1,4 +1,4 @@
-#include "UI/ViewControllers/FilterView.hpp"
+﻿#include "UI/ViewControllers/FilterView.hpp"
 
 #include <fmt/chrono.h>
 
@@ -164,7 +164,7 @@ void ViewControllers::FilterViewController::PostParse() {
     // Apply formatter functions Manually cause Red did not implement parsing for them in bsml
     std::function<StringW(float monthsSinceFirstUpload)> DateTimeToStr = [](float monthsSinceFirstUpload) {
         auto val = BetterSongSearch::GetTimepointAfterMonths(BEATSAVER_EPOCH, monthsSinceFirstUpload);
-        return fmt::format("{:%b:%Y}", fmt::localtime(std::chrono::system_clock::to_time_t(val)));
+        return fmt::format("{:%Y-%m}", fmt::localtime(std::chrono::system_clock::to_time_t(val)));
     };
 
     // Update the value and set the formatter
@@ -207,7 +207,7 @@ void ViewControllers::FilterViewController::PostParse() {
         int seconds = (int) totalSeconds % 60;
 
         if (value >= SONG_LENGTH_FILTER_MAX) {
-            return (std::string) "Unlimited";
+            return (std::string) "无限制";
         } else {
             return fmt::format("{:02}:{:02}", minutes, seconds);
         }
@@ -226,7 +226,7 @@ void ViewControllers::FilterViewController::PostParse() {
     };
     std::function maxNJSFormat = [](float value) {
         if (value >= NJS_FILTER_MAX) {
-            return (std::string) "Unlimited";
+            return (std::string) "无限制";
         }
         return fmt::format("{:.1f}", value);
     };
@@ -239,7 +239,7 @@ void ViewControllers::FilterViewController::PostParse() {
     };
     std::function maxNPSFormat = [](float value) {
         if (value >= NPS_FILTER_MAX) {
-            return (std::string) "Unlimited";
+            return (std::string) "无限制";
         }
         return fmt::format("{:.1f}", value);
     };
@@ -252,7 +252,7 @@ void ViewControllers::FilterViewController::PostParse() {
     };
     std::function maxStarFormat = [](float value) {
         if (value >= STAR_FILTER_MAX) {
-            return (std::string) "Unlimited";
+            return (std::string) "无限制";
         }
         return fmt::format("{:.1f}", value);
     };
@@ -277,7 +277,7 @@ void ViewControllers::FilterViewController::PostParse() {
         auto uploaders = split(value, " ");
 
         return fmt::format(
-            "{} <color=#CCC>{}</color> uploader", (blacklist ? "Hiding" : "Show only"), uploaders.size(), (uploaders.size() == 1 ? "" : "s")
+            "{} <color=#CCC>{}</color> 个上传者", (blacklist ? "排除" : "仅显示"), uploaders.size()
         );
     };
     uploadersStringControl->formatter = uploadersStringFormat;
@@ -334,7 +334,7 @@ void ViewControllers::FilterViewController::PostParse() {
     if (this->datasetInfoLabel && dataHolder.songDetails->songs.get_isDataAvailable()) {
         SetDatasetInfoText();
     } else {
-        datasetInfoLabel->set_text("Loading...");
+        datasetInfoLabel->set_text("加载中...");
     }
 }
 
@@ -344,9 +344,9 @@ void ViewControllers::FilterViewController::SetDatasetInfoText() {
     std::time_t tt = std::chrono::system_clock::to_time_t(timeScraped);
     std::tm local_tm = *std::localtime(&tt);
 
-    std::string timeScrapedString = fmt::format("{:%d %b - %H:%M}", local_tm);
+    std::string timeScrapedString = fmt::format("{:%m-%d %H:%M}", local_tm);
 
-    this->datasetInfoLabel->set_text(fmt::format("{} songs in dataset.  Last update: {}", dataHolder.songDetails->songs.size(), timeScrapedString));
+    this->datasetInfoLabel->set_text(fmt::format("数据集 {} 首歌曲。最后更新：{}", dataHolder.songDetails->songs.size(), timeScrapedString));
 }
 
 void ViewControllers::FilterViewController::DidActivate(bool firstActivation, bool addedToHeirarchy, bool screenSystemDisabling) {
@@ -376,10 +376,10 @@ void ViewControllers::FilterViewController::UpdateGenreFilterText() {
     // Get the current filter
     auto [included, excluded] = dataHolder.filterOptions.CountTags();
 
-    std::string genreFilter = "Any";
+    std::string genreFilter = "任意";
 
     if (included > 0 || excluded > 0) {
-        genreFilter = fmt::format("{} Incl. {} Excl.", included, excluded);
+        genreFilter = fmt::format("含 {} 排 {}", included, excluded);
     }
 
     if (genrePickButton) {
@@ -603,7 +603,7 @@ void ViewControllers::FilterViewController::OnLoaded() {
 void ViewControllers::FilterViewController::OnFailed(std::string message) {
     DEBUG("Failed to load dataset: {}", message);
     BSML::MainThreadScheduler::Schedule([this, message] {
-        this->datasetInfoLabel->set_text(fmt::format("{}, click to retry", message));
+        this->datasetInfoLabel->set_text(fmt::format("{}, 点击重试", message));
     });
 }
 

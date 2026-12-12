@@ -1,4 +1,4 @@
-#include "UI/ViewControllers/DownloadHistory.hpp"
+﻿#include "UI/ViewControllers/DownloadHistory.hpp"
 
 #include <mutex>
 #include <shared_mutex>
@@ -250,7 +250,7 @@ void ViewControllers::DownloadHistoryViewController::ProcessDownloads(bool force
             currentEntry->statusDetails = fmt::format(
                 "({}%{})",
                 (int) round(downloadProgress * 100),
-                currentEntry->retries == 0 ? "" : fmt::format(", retry {} / {}", currentEntry->retries, RETRY_COUNT)
+                currentEntry->retries == 0 ? "" : fmt::format(", 重试 {} / {}", currentEntry->retries, RETRY_COUNT)
             );
             currentEntry->lastUpdate = now;
             currentEntry->downloadProgress = downloadProgress;
@@ -284,10 +284,10 @@ void ViewControllers::DownloadHistoryViewController::ProcessDownloads(bool force
 
                 if (curlStatus != 0) {
                     message = Util::curlErrorToString(curlStatus);
-                    message = fmt::format("Curl: {}", message);
+                    message = fmt::format("网络：{}", message);
                 } else {
                     if (responseCode == 404) {
-                        message = "Song is deleted";
+                        message = "歌曲已删除";
                     } else {
                         message = Util::httpErrorToString(responseCode);
                     }
@@ -303,7 +303,7 @@ void ViewControllers::DownloadHistoryViewController::ProcessDownloads(bool force
         auto gotBeatmap = response.responseData.has_value();
         if (!gotBeatmap) {
             BSML::MainThreadScheduler::Schedule([this, currentEntry, forceTableReload] {
-                errored("Response is empty", currentEntry);
+                errored("响应为空", currentEntry);
                 RefreshTable(true);
                 this->ProcessDownloads(forceTableReload);
             });
@@ -326,10 +326,10 @@ void ViewControllers::DownloadHistoryViewController::ProcessDownloads(bool force
                 std::string message = "";
                 if (curlStatus != 0) {
                     message = Util::curlErrorToString(curlStatus);
-                    message = fmt::format("Curl: {}", message);
+                    message = fmt::format("网络：{}", message);
                 } else {
                     if (responseCode == 404) {
-                        message = "Song file not found";
+                        message = "歌曲文件未找到";
                     } else {
                         message = Util::httpErrorToString(responseCode);
                     }

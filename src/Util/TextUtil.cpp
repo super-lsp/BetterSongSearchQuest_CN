@@ -1,4 +1,4 @@
-#include "Util/TextUtil.hpp"
+﻿#include "Util/TextUtil.hpp"
 
 #include <fmt/format.h>
 
@@ -72,57 +72,57 @@ namespace BetterSongSearch::Util {
     std::string httpErrorToString(int code) {
         switch (code) {
             case 400:
-                return "Bad Request";
+                return "请求错误";
             case 401:
-                return "Unauthorized";
+                return "未授权";
             case 403:
-                return "Forbidden";
+                return "禁止访问";
             case 404:
-                return "Not Found";
+                return "未找到";
             case 405:
-                return "Method Not Allowed";
+                return "方法不允许";
             case 429:
-                return "Too Many Requests";
+                return "请求过多";
             case 500:
-                return "Internal Server Error";
+                return "服务器内部错误";
             case 502:
-                return "Bad Gateway";
+                return "网关错误";
             case 503:
-                return "Service Unavailable";
+                return "服务不可用";
             case 504:
-                return "Gateway Timeout";
+                return "网关超时";
             default:
-                return fmt::format("HTTP Error {}", code);
+                return fmt::format("HTTP 错误 {}", code);
         }
     }
 
     std::string curlErrorToString(int code) {
         switch (code) {
             case 0:  // CURLE_OK
-                return "No error";
+                return "无错误";
             case 1:  // CURLE_UNSUPPORTED_PROTOCOL
-                return "Unsupported protocol";
+                return "不支持的协议";
             case 2:  // CURLE_FAILED_INIT
-                return "Failed to initialize cURL";
+                return "初始化 cURL 失败";
             case 3:  // CURLE_URL_MALFORMAT
-                return "Malformed URL format";
+                return "URL 格式错误";
             case 6:  // CURLE_COULDNT_RESOLVE_HOST
-                return "Couldn't resolve host";
+                return "无法解析主机";
             case 7:  // CURLE_COULDNT_CONNECT
-                return "Couldn't connect to server";
+                return "无法连接服务器";
             case 16:  // CURLE_HTTP2
-                return "HTTP/2 framing layer error";
+                return "HTTP/2 帧错误";
             case 28:  // CURLE_OPERATION_TIMEDOUT
-                return "Operation timed out";
+                return "操作超时";
             case 35:  // CURLE_SSL_CONNECT_ERROR
-                return "SSL connection error";
+                return "SSL 连接错误";
             case 52:  // CURLE_GOT_NOTHING
-                return "Server returned nothing";
+                return "服务器无响应";
             case 78:  // CURLE_REMOTE_FILE_NOT_FOUND
-                return "Remote file not found";
+                return "远程文件不存在";
 
             default:
-                return fmt::format("Code {}", code);
+                return fmt::format("错误码 {}", code);
         }
     }
 }  // namespace BetterSongSearch::Util

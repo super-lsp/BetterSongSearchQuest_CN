@@ -1,4 +1,4 @@
-#include "UI/FlowCoordinators/BetterSongSearchFlowCoordinator.hpp"
+﻿#include "UI/FlowCoordinators/BetterSongSearchFlowCoordinator.hpp"
 
 #include <bsml/shared/Helpers/creation.hpp>
 #include <bsml/shared/Helpers/getters.hpp>
@@ -36,7 +36,7 @@ void BetterSongSearch::UI::FlowCoordinators::BetterSongSearchFlowCoordinator::Di
         return;
     }
 
-    SetTitle("Better Song Search", HMUI::ViewController::AnimationType::In);
+    SetTitle("更好搜歌", HMUI::ViewController::AnimationType::In);
     showBackButton = true;
     ProvideInitialViewControllers(SongListController, FilterViewController, DownloadHistoryViewController, nullptr, nullptr);
 }
