@@ -1,4 +1,4 @@
-#include "DataHolder.hpp"
+﻿#include "DataHolder.hpp"
 
 #include <mutex>
 #include <regex>
@@ -85,7 +85,7 @@ void BetterSongSearch::DataHolder::DownloadSongList() {
         this->songDetails = SongDetailsCache::SongDetails::Init().get();
 
         if (!this->songDetails->songs.get_isDataAvailable()) {
-            this->SongDataError("Failed to load song data");
+            this->SongDataError("歌曲数据加载失败");
         } else {
             this->SongDataDone();
         }
