@@ -6,7 +6,7 @@
   "info": {
     "name": "更好搜歌",
     "id": "BetterSongSearch",
-    "version": "2.2.0",
+    "version": "2.2.13-zh",
     "url": "https://github.com/super-lsp/BetterSongSearchQuest_CN",
     "additionalData": {
       "overrideSoName": "libBetterSongSearch.so",
